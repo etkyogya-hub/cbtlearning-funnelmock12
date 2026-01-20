@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>LEVEL 11 — Interactive CBT Mode</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #000;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.phone {
+  width: 360px;
+  height: 720px;
+  background: linear-gradient(145deg, #0b0b0b, #1a1a1a);
+  border-radius: 36px;
+  padding: 12px;
+  box-shadow: 0 0 40px rgba(0, 120, 255, 0.4),
+              inset 0 0 0 2px #1f3cff;
+  position: relative;
+}
+
+.rim {
+  position: absolute;
+  inset: 0;
+  border-radius: 36px;
+  box-shadow: 0 0 30px rgba(0,150,255,0.6);
+  pointer-events: none;
+}
+
+.screen {
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at top, #0a0f2c, #000);
+  border-radius: 26px;
+  overflow: hidden;
+  position: relative;
+  color: white;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.notch {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 140px;
+  height: 22px;
+  background: #000;
+  border-radius: 0 0 14px 14px;
+  opacity: 0.9;
+}
+
+#brand {
+  text-align: center;
+  font-size: 13px;
+  opacity: 0.6;
+  margin-top: 20px;
+}
+
+#question {
+  margin-top: 40px;
+  font-size: 18px;
+  line-height: 1.4;
+}
+
+.option {
+  margin-top: 14px;
+  padding: 12px;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.05);
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.option:hover {
+  background: rgba(100,150,255,0.2);
+}
+
+.correct {
+  background: rgba(0,255,120,0.25) !important;
+}
+
+.wrong {
+  background: rgba(255,80,80,0.25) !important;
+}
+
+#feedback {
+  margin-top: 20px;
+  font-size: 15px;
+  color: #ffd479;
+  display: none;
+}
+
+#steps {
+  margin-top: 14px;
+  font-size: 14px;
+  line-height: 1.4;
+  display: none;
+}
+
+#cta {
+  position: absolute;
+  bottom: 30px;
+  width: 100%;
+  text-align: center;
+  font-size: 15px;
+  color: #6fa8ff;
+  display: none;
+}
+</style>
+</head>
+<body>
+
+<div class="phone">
+  <div class="rim"></div>
+  <div class="screen">
+    <div class="notch"></div>
+
+    <div id="brand">CBTLearning · Interactive CBT</div>
+
+    <div id="question"></div>
+
+    <div id="options"></div>
+
+    <div id="feedback"></div>
+    <div id="steps"></div>
+
+    <div id="cta">🔓 Versi lengkap + latihan adaptif → link di bio</div>
+  </div>
+</div>
+
+<script>
+const data = {
+  q: "Dalam suatu kelas, 60% lulus Matematika, 45% lulus Fisika, dan 25% lulus keduanya. Berapa persen yang tidak lulus keduanya?",
+  options: ["10%", "20%", "25%", "30%"],
+  correct: 1,
+  feedback: "Kesalahan umum: langsung menjumlahkan tanpa memodelkan irisan.",
+  steps: [
+    "1. Domain & bahasa soal",
+    "2. Identifikasi himpunan",
+    "3. Prinsip inklusi-eksklusi",
+    "4. Validasi asumsi",
+    "5. Audit kesalahan umum",
+    "6. Kalibrasi keyakinan",
+    "7. Insight kunci"
+  ]
+};
+
+document.getElementById("question").innerText = data.q;
+
+const optionsDiv = document.getElementById("options");
+const feedbackDiv = document.getElementById("feedback");
+const stepsDiv = document.getElementById("steps");
+const ctaDiv = document.getElementById("cta");
+
+data.options.forEach((opt, idx) => {
+  const div = document.createElement("div");
+  div.className = "option";
+  div.innerText = opt;
+  div.onclick = () => selectOption(div, idx);
+  optionsDiv.appendChild(div);
+});
+
+function selectOption(el, idx) {
+  const all = document.querySelectorAll(".option");
+  all.forEach(o => o.onclick = null);
+
+  if (idx === data.correct) {
+    el.classList.add("correct");
+  } else {
+    el.classList.add("wrong");
+    all[data.correct].classList.add("correct");
+  }
+
+  feedbackDiv.style.display = "block";
+  feedbackDiv.innerText = "Catatan: " + data.feedback;
+
+  stepsDiv.style.display = "block";
+  stepsDiv.innerHTML = "<b>Rationale Generator:</b><br>" + data.steps.join("<br>");
+
+  ctaDiv.style.display = "block";
+}
+</script>
+
+</body>
+</html>
